@@ -1,0 +1,2119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بستان التعلم - منصة التعلم التفاعلي للأطفال</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FAF8F5;
+      --bg-card: #FFFFFF;
+      --sky-calm: #5B9BD5;
+      --sky-light: #EBF4FC;
+      --mint-calm: #6BCB9F;
+      --mint-light: #EAF8F1;
+      --peach-calm: #F4A261;
+      --peach-light: #FEF3E8;
+      --lavender-calm: #9B89B3;
+      --lavender-light: #F3EFF8;
+      --text-main: #2D3748;
+      --text-muted: #64748B;
+      --border-soft: #E2E8F0;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Tajawal', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* حركات ناعمة ومبهجة */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.75); opacity: 0; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes clapBounce {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.18) rotate(-8deg); }
+      50% { transform: scale(0.95) rotate(6deg); }
+      75% { transform: scale(1.15) rotate(-5deg); }
+    }
+
+    @keyframes soundWave {
+      0%, 100% { transform: scaleY(0.4); }
+      50% { transform: scaleY(1.2); }
+    }
+
+    @keyframes giftWobble {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-6deg) scale(1.05); }
+      40% { transform: rotate(6deg) scale(1.08); }
+      60% { transform: rotate(-4deg) scale(1.05); }
+      80% { transform: rotate(4deg) scale(1.03); }
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(91, 155, 213, 0.35); }
+      50% { box-shadow: 0 0 0 12px rgba(91, 155, 213, 0); }
+    }
+
+    .animate-float { animation: floatSlow 3.5s ease-in-out infinite; }
+    .animate-pop { animation: popIn 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .animate-clap { animation: clapBounce 0.65s ease-in-out infinite; }
+    .animate-gift { animation: giftWobble 1.8s ease-in-out infinite; }
+    .animate-pulse-ring { animation: softPulse 2s infinite; }
+
+    .wave-bar {
+      display: inline-block;
+      width: 4px;
+      height: 16px;
+      border-radius: 99px;
+      background-color: #5B9BD5;
+      animation: soundWave 0.6s ease-in-out infinite;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.15s; background-color: #6BCB9F; }
+    .wave-bar:nth-child(3) { animation-delay: 0.3s; background-color: #F4A261; }
+    .wave-bar:nth-child(4) { animation-delay: 0.45s; background-color: #9B89B3; }
+
+    /* بطاقات باستيل ناعمة */
+    .pastel-card {
+      background: #FFFFFF;
+      border: 2px solid #EAE6DF;
+      border-radius: 26px;
+      box-shadow: 0 6px 18px rgba(45, 55, 72, 0.05);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pastel-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(91, 155, 213, 0.12);
+      border-color: #BDD8F1;
+    }
+
+    .pastel-card:active {
+      transform: scale(0.97);
+    }
+
+    /* أزرار تفاعلية ثلاثية الأبعاد لطيفة */
+    .btn-bouncy {
+      transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.1);
+    }
+    .btn-bouncy:hover {
+      transform: translateY(-2px);
+    }
+    .btn-bouncy:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.1);
+    }
+
+    /* فقاعة التفاعل البصري */
+    .speech-bubble {
+      position: relative;
+      background: #FFFFFF;
+      border: 3px solid #5B9BD5;
+      border-radius: 24px;
+      box-shadow: 0 10px 25px rgba(91, 155, 213, 0.18);
+    }
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -14px;
+      right: 32px;
+      border-width: 14px 14px 0;
+      border-style: solid;
+      border-color: #5B9BD5 transparent;
+      display: block;
+      width: 0;
+    }
+
+    /* شريط التمرير اللطيف */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #F2EFE9; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    /* تنسيق الطباعة للتقارير */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; }
+      .print-only { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- حاوية القصاصات الملونة للاحتفال -->
+  <div id="confetti-container" class="fixed inset-0 pointer-events-none z-50 overflow-hidden"></div>
+
+  <!-- حاوية الإشعارات البصرية والتصفيق -->
+  <div id="celebration-overlay" class="fixed inset-0 pointer-events-none z-40 flex items-center justify-center hidden">
+    <div id="celebration-card" class="bg-white/95 backdrop-blur-md border-4 border-[#6BCB9F] rounded-3xl px-8 py-6 shadow-2xl text-center max-w-sm mx-4 animate-pop">
+      <div class="flex justify-center items-center gap-3 mb-2">
+        <span class="text-5xl animate-clap inline-block">👏</span>
+        <span class="text-6xl animate-float inline-block" id="celebration-mascot">🌟</span>
+        <span class="text-5xl animate-clap inline-block">👏</span>
+      </div>
+      <h3 id="celebration-title" class="text-2xl font-black text-[#2D3748] mb-1">رائع جدا</h3>
+      <p id="celebration-subtitle" class="text-base font-bold text-[#5B9BD5]">تصفيق حار لبطل البستان</p>
+      <div class="mt-3 flex justify-center gap-1">
+        <span class="text-2xl">⭐</span>
+        <span class="text-2xl">🌟</span>
+        <span class="text-2xl">⭐</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- فقاعة التفاعل البصري عند النقر على البطاقات -->
+  <div id="visual-callout" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-40 pointer-events-none hidden">
+    <div class="speech-bubble px-6 py-4 flex items-center gap-4 animate-pop min-w-[260px] justify-center">
+      <div id="callout-icon" class="text-4xl">🌟</div>
+      <div class="text-right">
+        <div id="callout-main" class="text-2xl font-black text-[#2D3748] leading-tight">أَ - أَسَد</div>
+        <div id="callout-sub" class="text-sm font-bold text-[#64748B] mt-0.5">حرف الألف مع الفتحة</div>
+      </div>
+      <div class="flex items-end gap-1 h-5 mr-2" aria-hidden="true">
+        <span class="wave-bar"></span>
+        <span class="wave-bar"></span>
+        <span class="wave-bar"></span>
+        <span class="wave-bar"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة صندوق الهدايا والمفاجآت -->
+  <div id="gift-modal" class="fixed inset-0 bg-slate-900/45 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-[#FAF8F5] border-4 border-[#F4A261] rounded-3xl p-6 sm:p-8 max-w-md w-full text-center shadow-2xl animate-pop relative">
+      <button onclick="closeGiftModal()" class="absolute top-4 left-4 w-10 h-10 rounded-full bg-slate-200/80 hover:bg-slate-300 text-slate-700 font-black text-lg flex items-center justify-center">✕</button>
+      
+      <div id="gift-closed-view">
+        <div class="inline-block bg-[#FEF3E8] text-[#D97706] font-extrabold px-4 py-1.5 rounded-full text-sm mb-3">
+          مكافأة الإنجاز الرائع
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-black text-[#2D3748] mb-2">صندوق الهدايا والمفاجآت</h2>
+        <p class="text-[#64748B] font-bold mb-6">اضغط على الصندوق لتفتحه وتسمع التصفيق</p>
+        
+        <button onclick="openRewardGift()" class="mx-auto block focus:outline-none group">
+          <div class="w-44 h-44 mx-auto bg-gradient-to-b from-[#FFE8D1] to-[#FCD5B4] rounded-3xl border-4 border-[#F4A261] flex flex-col items-center justify-center shadow-xl animate-gift group-hover:scale-105 transition-transform cursor-pointer">
+            <span class="text-7xl mb-1">🎁</span>
+            <span class="text-xs font-black text-[#9C4221] bg-white/80 px-3 py-1 rounded-full">افتح الصندوق</span>
+          </div>
+        </button>
+      </div>
+
+      <div id="gift-opened-view" class="hidden">
+        <div class="flex justify-center items-center gap-2 mb-2">
+          <span class="text-4xl animate-clap">👏</span>
+          <span class="text-sm font-black bg-[#EAF8F1] text-[#2F855A] px-4 py-1 rounded-full">مبارك لك الجائزة الجديدة</span>
+          <span class="text-4xl animate-clap">👏</span>
+        </div>
+        <div class="w-36 h-36 mx-auto my-4 bg-white rounded-3xl border-4 border-[#6BCB9F] flex items-center justify-center shadow-lg animate-pop">
+          <span id="won-toy-emoji" class="text-7xl">🍦</span>
+        </div>
+        <h3 id="won-toy-name" class="text-2xl font-black text-[#2D3748] mb-1">آيس كريم الفواكه</h3>
+        <p class="text-sm font-bold text-[#64748B] mb-6">تمت إضافة الجائزة إلى خزانة ألعابك</p>
+        <button onclick="closeGiftModal()" class="w-full py-3.5 rounded-2xl bg-[#6BCB9F] hover:bg-[#58B98D] text-white font-black text-lg btn-bouncy">
+          رائع، متابعة اللعب
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة خزانة الجوائز -->
+  <div id="toybox-modal" class="fixed inset-0 bg-slate-900/45 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-[#FAF8F5] border-4 border-[#5B9BD5] rounded-3xl p-6 max-w-2xl w-full shadow-2xl animate-pop max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between border-b-2 border-slate-200 pb-4 mb-4">
+        <div class="flex items-center gap-3">
+          <span class="text-4xl">🧸</span>
+          <div>
+            <h2 class="text-2xl font-black text-[#2D3748]">خزانة الجوائز والألعاب</h2>
+            <p class="text-sm font-bold text-[#64748B]" id="toybox-subtitle">اجمع النجوم وافتح الصناديق لملء خزانتك</p>
+          </div>
+        </div>
+        <button onclick="closeToyBox()" class="w-10 h-10 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-black">✕</button>
+      </div>
+      <div id="toybox-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 overflow-y-auto p-1"></div>
+    </div>
+  </div>
+
+  <!-- نافذة عجلة الاختيار العشوائي للفصل -->
+  <div id="wheel-modal" class="fixed inset-0 bg-slate-900/45 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-[#FAF8F5] border-4 border-[#9B89B3] rounded-3xl p-6 sm:p-8 max-w-md w-full text-center shadow-2xl animate-pop relative">
+      <button onclick="closeWheelModal()" class="absolute top-4 left-4 w-10 h-10 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-black">✕</button>
+      <h2 class="text-2xl font-black text-[#2D3748] mb-1">عجلة اختيار البطل</h2>
+      <p class="text-sm font-bold text-[#64748B] mb-5">اختيار عشوائي ممتع لأحد طلاب الفصل</p>
+      
+      <div class="w-48 h-48 mx-auto rounded-full border-8 border-[#9B89B3] bg-white shadow-inner flex flex-col items-center justify-center p-4 mb-5 relative">
+        <span id="wheel-emoji" class="text-5xl mb-2">🎡</span>
+        <div id="wheel-name" class="text-xl font-black text-[#2D3748] break-words">اضغط ابدأ</div>
+      </div>
+
+      <button id="spin-wheel-btn" onclick="spinStudentWheel()" class="w-full py-3.5 rounded-2xl bg-[#9B89B3] hover:bg-[#8773A1] text-white font-black text-lg btn-bouncy">
+        تدوير العجلة
+      </button>
+    </div>
+  </div>
+
+  <!-- نافذة دخول المعلمة (PIN: 1234) -->
+  <div id="teacher-pin-modal" class="fixed inset-0 bg-slate-900/45 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white border-4 border-[#5B9BD5] rounded-3xl p-6 sm:p-8 max-w-sm w-full text-center shadow-2xl animate-pop relative">
+      <button onclick="closePinModal()" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-black">✕</button>
+      <div class="w-16 h-16 mx-auto bg-[#EBF4FC] rounded-2xl flex items-center justify-center text-3xl mb-3">🔐</div>
+      <h2 class="text-2xl font-black text-[#2D3748] mb-1">لوحة تحكم المعلمة</h2>
+      <p class="text-sm font-bold text-[#64748B] mb-4">أدخل رمز المرور للمتابعة (الرمز: 1234)</p>
+      
+      <input type="password" id="teacher-pin-input" maxlength="4" inputmode="numeric" placeholder="••••"
+        class="w-full text-center text-3xl tracking-[0.5em] font-black py-3 rounded-2xl border-2 border-slate-300 focus:border-[#5B9BD5] focus:outline-none mb-2"
+        onkeydown="if(event.key==='Enter') verifyTeacherPin()" />
+      <p id="pin-error-msg" class="text-rose-500 text-sm font-bold mb-3 hidden">رمز المرور غير صحيح، حاول مرة أخرى</p>
+      
+      <button onclick="verifyTeacherPin()" class="w-full py-3 rounded-2xl bg-[#5B9BD5] hover:bg-[#4A89C2] text-white font-black text-lg btn-bouncy">
+        دخول اللوحة
+      </button>
+    </div>
+  </div>
+
+  <!-- الهيكل الرئيسي للتطبيق -->
+  <div class="min-h-screen flex flex-col">
+    <!-- الشريط العلوي -->
+    <header class="bg-white/90 backdrop-blur-md border-b-2 border-[#EAE6DF] sticky top-0 z-30 no-print">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <!-- الشعار واسم المنصة (بستان التعلم) -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#5B9BD5] to-[#6BCB9F] flex items-center justify-center text-white text-2xl shadow-md">
+            🌱
+          </div>
+          <div>
+            <h1 class="text-xl sm:text-2xl font-black text-[#2D3748] leading-none">بستان التعلم</h1>
+            <span class="text-xs font-bold text-[#64748B]">روضة الإبداع التفاعلية</span>
+          </div>
+        </div>
+
+        <!-- شريط الطالب النشط والنجوم -->
+        <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+          <!-- مؤشر الطالب الحالي -->
+          <div id="active-student-pill" class="flex items-center gap-2 bg-[#EBF4FC] border-2 border-[#BDD8F1] px-3.5 py-1.5 rounded-2xl">
+            <span class="text-xl" id="header-student-avatar">🌟</span>
+            <span class="font-extrabold text-sm sm:text-base text-[#2D3748]" id="header-student-name">زائر البستان</span>
+          </div>
+
+          <!-- عداد النجوم -->
+          <div class="flex items-center gap-1.5 bg-[#FEF3E8] border-2 border-[#FAD7B8] px-3.5 py-1.5 rounded-2xl">
+            <span class="text-xl">⭐</span>
+            <span class="font-black text-base text-[#D97706]" id="header-stars-count">0</span>
+          </div>
+
+          <!-- زر خزانة الجوائز -->
+          <button onclick="openToyBox()" class="flex items-center gap-1.5 bg-[#EAF8F1] hover:bg-[#D5F2E3] border-2 border-[#B5E6CE] px-3.5 py-1.5 rounded-2xl font-extrabold text-sm text-[#2F855A] btn-bouncy">
+            <span>🧸</span>
+            <span class="hidden sm:inline">خزانة الجوائز</span>
+            <span id="header-toys-count" class="bg-white px-2 py-0.5 rounded-full text-xs font-black">0</span>
+          </button>
+
+          <!-- زر كتم/تشغيل المؤثرات الصوتية والتصفيق -->
+          <button id="sound-toggle-btn" onclick="toggleSoundEffects()" title="تشغيل أو كتم المؤثرات الصوتية والتصفيق"
+            class="w-10 h-10 rounded-2xl bg-[#F3EFF8] hover:bg-[#E6DFF0] border-2 border-[#D5C9E3] flex items-center justify-center text-xl btn-bouncy">
+            🔔
+          </button>
+
+          <!-- زر لوحة المعلمة -->
+          <button onclick="openPinModal()" class="flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 border-2 border-slate-200 px-3 py-1.5 rounded-2xl font-extrabold text-sm text-slate-700 btn-bouncy">
+            <span>👩‍🏫</span>
+            <span class="hidden md:inline">المعلمة</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- المحتوى الرئيسي مع القائمة الجانبية للطلاب -->
+    <div class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- القائمة الجانبية لإدارة واختيار الطلاب (بدون أي أسماء مقترحة مسبقاً) -->
+      <aside id="students-sidebar" class="lg:col-span-3 no-print">
+        <div class="pastel-card p-4 sm:p-5 sticky top-24">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-lg font-black text-[#2D3748] flex items-center gap-2">
+              <span>🎒</span>
+              <span>طلاب الفصل</span>
+            </h2>
+            <span id="sidebar-student-total" class="text-xs font-black bg-[#EBF4FC] text-[#5B9BD5] px-2.5 py-1 rounded-full">0</span>
+          </div>
+
+          <!-- اختيار رمز الطالب (ولد / بنت / نجمة / زهرة) -->
+          <div class="flex items-center justify-between gap-1.5 mb-2 bg-[#FAF8F5] p-1.5 rounded-xl border border-slate-200">
+            <span class="text-[11px] font-extrabold text-[#64748B] pr-1">الرمز:</span>
+            <div id="sidebar-avatar-picker" class="flex items-center gap-1">
+              <button type="button" onclick="setSelectedAvatar('👦', 'sidebar')" data-avatar="👦" class="avatar-opt w-8 h-8 rounded-lg bg-[#EBF4FC] border-2 border-[#5B9BD5] flex items-center justify-center text-lg" title="ولد">👦</button>
+              <button type="button" onclick="setSelectedAvatar('👧', 'sidebar')" data-avatar="👧" class="avatar-opt w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-lg" title="بنت">👧</button>
+              <button type="button" onclick="setSelectedAvatar('⭐', 'sidebar')" data-avatar="⭐" class="avatar-opt w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-lg" title="نجمة">⭐</button>
+              <button type="button" onclick="setSelectedAvatar('🌸', 'sidebar')" data-avatar="🌸" class="avatar-opt w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-lg" title="زهرة">🌸</button>
+            </div>
+          </div>
+
+          <!-- إضافة طالب جديد بسرعة -->
+          <div class="flex gap-2 mb-3">
+            <input type="text" id="sidebar-new-student" placeholder="اكتب اسم الطالب..."
+              class="flex-1 min-w-0 px-3 py-2 rounded-xl border-2 border-slate-200 focus:border-[#5B9BD5] focus:outline-none text-sm font-bold bg-[#FAF8F5]"
+              onkeydown="if(event.key==='Enter') addStudentFromInput('sidebar-new-student', sidebarSelectedAvatar)" />
+            <button onclick="addStudentFromInput('sidebar-new-student', sidebarSelectedAvatar)"
+              class="px-3.5 py-2 rounded-xl bg-[#6BCB9F] hover:bg-[#58B98D] text-white font-black text-base btn-bouncy" title="إضافة طالب">
+              +
+            </button>
+          </div>
+
+          <!-- خيار اللعب كضيف -->
+          <button onclick="selectGuestMode()" id="guest-mode-btn"
+            class="w-full mb-3 px-3 py-2.5 rounded-xl border-2 border-[#5B9BD5] bg-[#EBF4FC] text-[#2D3748] font-extrabold text-sm flex items-center justify-between transition-all">
+            <span class="flex items-center gap-2">
+              <span>🌟</span>
+              <span>زائر البستان (تجربة حرة)</span>
+            </span>
+            <span class="text-xs bg-white px-2 py-0.5 rounded-full text-[#5B9BD5] font-black">نشط</span>
+          </button>
+
+          <!-- قائمة الطلاب المسجلين (فارغة تماماً عند البداية) -->
+          <div id="students-list-container" class="space-y-2 max-h-[300px] overflow-y-auto pr-0.5">
+            <div class="text-center py-6 px-3 bg-[#FAF8F5] rounded-2xl border-2 border-dashed border-slate-200">
+              <div class="text-3xl mb-1">✏️</div>
+              <p class="text-xs font-bold text-[#64748B]">القائمة فارغة حاليا، أضف أسماء الطلاب للبدء</p>
+            </div>
+          </div>
+
+          <!-- أدوات الفصل السريعة -->
+          <div class="mt-4 pt-4 border-t-2 border-slate-100 grid grid-cols-2 gap-2">
+            <button onclick="openWheelModal()" class="py-2.5 px-2 rounded-xl bg-[#F3EFF8] hover:bg-[#E7DFF2] text-[#6B5B82] font-extrabold text-xs flex flex-col items-center gap-1 btn-bouncy">
+              <span class="text-xl">🎡</span>
+              <span>عجلة الاختيار</span>
+            </button>
+            <button onclick="navigateTo('group-play')" class="py-2.5 px-2 rounded-xl bg-[#FEF3E8] hover:bg-[#FDE6D0] text-[#B45309] font-extrabold text-xs flex flex-col items-center gap-1 btn-bouncy">
+              <span class="text-xl">🤝</span>
+              <span>تحدي الأصدقاء</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- منطقة العرض والتعلم التفاعلي الرئيسية -->
+      <main id="main-content" class="lg:col-span-9">
+        <!-- يتم حقن الصفحات ديناميكياً هنا -->
+      </main>
+    </div>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * 1. محرك المؤثرات الصوتية والتفاعلية النظيف (Web Audio API فقط)
+     *************************************************************************/
+    class GentleSoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            this.ctx = new AudioCtx();
+          }
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      toggle() {
+        this.enabled = !this.enabled;
+        if (this.enabled) {
+          this.init();
+          this.playPop();
+        }
+        return this.enabled;
+      }
+
+      // صوت فقاعة ناعمة عند النقر على البطاقات
+      playPop(pitch = 520) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(pitch, now);
+        osc.frequency.exponentialRampToValueAtTime(pitch * 1.45, now + 0.09);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.18, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + 0.13);
+      }
+
+      // نغمة خشبية دافئة وغير مزعجة عند المحاولة مرة أخرى
+      playGentleTryAgain() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        [330, 293.66].forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+
+          gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+          gain.gain.linearRampToValueAtTime(0.14, now + idx * 0.14 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.18);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + idx * 0.14);
+          osc.stop(now + idx * 0.14 + 0.2);
+        });
+      }
+
+      // سلم موسيقي كريستالي صاعد عند الإجابة الصحيحة
+      playSuccessChime() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 - E5 - G5 - C6
+        notes.forEach((freq, i) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.08);
+
+          gain.gain.setValueAtTime(0.001, now + i * 0.08);
+          gain.gain.linearRampToValueAtTime(0.18, now + i * 0.08 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.35);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + i * 0.08);
+          osc.stop(now + i * 0.08 + 0.38);
+        });
+      }
+
+      // تصفيق أطفال دافئ وطبيعي متعدد الطبقات (Clapping Sound Synthesis)
+      playApplause(durationSec = 1.6) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        // إنشاء ضوضاء بيضاء مصفاة لمحاكاة صوت التصفيق الواقعي
+        const bufferSize = this.ctx.sampleRate * 0.08;
+        const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (this.ctx.sampleRate * 0.018));
+        }
+
+        // توليد 22 صفقة متداخلة بإيقاع طبيعي لمجموعة أطفال يصفقون
+        const clapCount = Math.floor(durationSec * 14);
+        for (let i = 0; i < clapCount; i++) {
+          const delay = (i / 14) + (Math.random() * 0.045);
+          const source = this.ctx.createBufferSource();
+          source.buffer = noiseBuffer;
+
+          // فلتر تمرير نطاقي لإعطاء دفء صوت الكفين
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(950 + Math.random() * 650, now + delay);
+          filter.Q.setValueAtTime(1.4, now + delay);
+
+          const gain = this.ctx.createGain();
+          // تلاشي تدريجي في نهاية التصفيق
+          const envelope = i > clapCount - 5 ? 0.12 : 0.22;
+          gain.gain.setValueAtTime(envelope * (0.7 + Math.random() * 0.5), now + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.075);
+
+          source.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          source.start(now + delay);
+        }
+      }
+
+      // صوت فتح صندوق الهدايا والمفاجآت
+      playGiftChime() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const sparkleNotes = [587.33, 739.99, 880, 1174.66, 1318.51, 1567.98];
+        sparkleNotes.forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.065);
+
+          gain.gain.setValueAtTime(0.001, now + idx * 0.065);
+          gain.gain.linearRampToValueAtTime(0.16, now + idx * 0.065 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.065 + 0.4);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + idx * 0.065);
+          osc.stop(now + idx * 0.065 + 0.42);
+        });
+        setTimeout(() => this.playApplause(1.8), 250);
+      }
+
+      // صوت نقرة دوران عجلة الاختيار
+      playWheelTick() {
+        this.playPop(680);
+      }
+
+      // أصوات حيوانات طبيعية مصممة بتوليف صوتي ذكي (مخصصة لقسم عالم الحيوانات فقط)
+      playAnimalSound(animalId) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+
+        switch (animalId) {
+          case 'cat': { // مواء لطيف
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.linearRampToValueAtTime(760, now + 0.18);
+            osc.frequency.exponentialRampToValueAtTime(420, now + 0.55);
+            gain.gain.setValueAtTime(0.01, now);
+            gain.gain.linearRampToValueAtTime(0.2, now + 0.12);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.6);
+            break;
+          }
+          case 'bird': { // تغريد عصفور مرح
+            [0, 0.16, 0.34].forEach((offset) => {
+              const osc = this.ctx.createOscillator();
+              const gain = this.ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(1400, now + offset);
+              osc.frequency.exponentialRampToValueAtTime(2200, now + offset + 0.07);
+              osc.frequency.exponentialRampToValueAtTime(1600, now + offset + 0.13);
+              gain.gain.setValueAtTime(0.01, now + offset);
+              gain.gain.linearRampToValueAtTime(0.15, now + offset + 0.03);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.14);
+              osc.connect(gain);
+              gain.connect(this.ctx.destination);
+              osc.start(now + offset);
+              osc.stop(now + offset + 0.15);
+            });
+            break;
+          }
+          case 'cow': { // خوار بقرة دافئ
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'sawtooth';
+            const filter = this.ctx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(420, now);
+            osc.frequency.setValueAtTime(145, now);
+            osc.frequency.linearRampToValueAtTime(165, now + 0.25);
+            osc.frequency.linearRampToValueAtTime(130, now + 0.75);
+            gain.gain.setValueAtTime(0.01, now);
+            gain.gain.linearRampToValueAtTime(0.18, now + 0.15);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.82);
+            break;
+          }
+          case 'lion': { // زئير أسد لطيف غير مخيف
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'sawtooth';
+            const filter = this.ctx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(500, now);
+            osc.frequency.setValueAtTime(190, now);
+            osc.frequency.exponentialRampToValueAtTime(105, now + 0.65);
+            gain.gain.setValueAtTime(0.01, now);
+            gain.gain.linearRampToValueAtTime(0.22, now + 0.12);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.72);
+            break;
+          }
+          case 'frog': { // نقيق ضفدع مرح
+            [0, 0.22].forEach((offset) => {
+              const osc = this.ctx.createOscillator();
+              const gain = this.ctx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(240, now + offset);
+              osc.frequency.exponentialRampToValueAtTime(480, now + offset + 0.12);
+              gain.gain.setValueAtTime(0.01, now + offset);
+              gain.gain.linearRampToValueAtTime(0.18, now + offset + 0.04);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.15);
+              osc.connect(gain);
+              gain.connect(this.ctx.destination);
+              osc.start(now + offset);
+              osc.stop(now + offset + 0.16);
+            });
+            break;
+          }
+          case 'bee': { // طنين نحلة لطيف
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'sawtooth';
+            const filter = this.ctx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(450, now);
+            osc.frequency.setValueAtTime(220, now);
+            osc.frequency.linearRampToValueAtTime(260, now + 0.25);
+            osc.frequency.linearRampToValueAtTime(210, now + 0.5);
+            gain.gain.setValueAtTime(0.01, now);
+            gain.gain.linearRampToValueAtTime(0.14, now + 0.1);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.58);
+            break;
+          }
+          default:
+            this.playPop(580);
+        }
+      }
+    }
+
+    const soundEngine = new GentleSoundEngine();
+
+    /*************************************************************************
+     * 2. قاعدة البيانات التعليمية (الحروف بالحركات، الأرقام، الحيوانات، الألوان، الأشكال، الجوائز)
+     * ملاحظة: التشكيل مقتصر حصراً على بطاقات الحروف التعليمية وأمثلتها
+     *************************************************************************/
+    const ARABIC_LETTERS = [
+      { char: 'أ', name: 'ألف', fatha: 'أَ', damma: 'أُ', kasra: 'إِ', word: 'أَسَد', emoji: '🦁', color: '#EBF4FC' },
+      { char: 'ب', name: 'باء', fatha: 'بَ', damma: 'بُ', kasra: 'بِ', word: 'بَطَّة', emoji: '🦆', color: '#EAF8F1' },
+      { char: 'ت', name: 'تاء', fatha: 'تَ', damma: 'تُ', kasra: 'تِ', word: 'تُفَّاح', emoji: '🍎', color: '#FEF3E8' },
+      { char: 'ث', name: 'ثاء', fatha: 'ثَ', damma: 'ثُ', kasra: 'ثِ', word: 'ثَعْلَب', emoji: '🦊', color: '#F3EFF8' },
+      { char: 'ج', name: 'جيم', fatha: 'جَ', damma: 'جُ', kasra: 'جِ', word: 'جَمَل', emoji: '🐪', color: '#EBF4FC' },
+      { char: 'ح', name: 'حاء', fatha: 'حَ', damma: 'حُ', kasra: 'حِ', word: 'حِصَان', emoji: '🐴', color: '#EAF8F1' },
+      { char: 'خ', name: 'خاء', fatha: 'خَ', damma: 'خُ', kasra: 'خِ', word: 'خَرُوف', emoji: '🐑', color: '#FEF3E8' },
+      { char: 'د', name: 'دال', fatha: 'دَ', damma: 'دُ', kasra: 'دِ', word: 'دُبّ', emoji: '🐻', color: '#F3EFF8' },
+      { char: 'ذ', name: 'ذال', fatha: 'ذَ', damma: 'ذُ', kasra: 'ذِ', word: 'ذُرَة', emoji: '🌽', color: '#EBF4FC' },
+      { char: 'ر', name: 'راء', fatha: 'رَ', damma: 'رُ', kasra: 'رِ', word: 'رُمَّان', emoji: '🍒', color: '#EAF8F1' },
+      { char: 'ز', name: 'زاي', fatha: 'زَ', damma: 'زُ', kasra: 'زِ', word: 'زَرَافَة', emoji: '🦒', color: '#FEF3E8' },
+      { char: 'س', name: 'سين', fatha: 'سَ', damma: 'سُ', kasra: 'سِ', word: 'سَمَكَة', emoji: '🐟', color: '#F3EFF8' },
+      { char: 'ش', name: 'شين', fatha: 'شَ', damma: 'شُ', kasra: 'شِ', word: 'شَمْس', emoji: '☀️', color: '#EBF4FC' },
+      { char: 'ص', name: 'صاد', fatha: 'صَ', damma: 'صُ', kasra: 'صِ', word: 'صَقْر', emoji: '🦅', color: '#EAF8F1' },
+      { char: 'ض', name: 'ضاد', fatha: 'ضَ', damma: 'ضُ', kasra: 'ضِ', word: 'ضِفْدَع', emoji: '🐸', color: '#FEF3E8' },
+      { char: 'ط', name: 'طاء', fatha: 'طَ', damma: 'طُ', kasra: 'طِ', word: 'طَائِرَة', emoji: '✈️', color: '#F3EFF8' },
+      { char: 'ظ', name: 'ظاء', fatha: 'ظَ', damma: 'ظُ', kasra: 'ظِ', word: 'ظَرْف', emoji: '✉️', color: '#EBF4FC' },
+      { char: 'ع', name: 'عين', fatha: 'عَ', damma: 'عُ', kasra: 'عِ', word: 'عُصْفُور', emoji: '🐦', color: '#EAF8F1' },
+      { char: 'غ', name: 'غين', fatha: 'غَ', damma: 'غُ', kasra: 'غِ', word: 'غَزَال', emoji: '🦌', color: '#FEF3E8' },
+      { char: 'ف', name: 'فاء', fatha: 'فَ', damma: 'فُ', kasra: 'فِ', word: 'فِيل', emoji: '🐘', color: '#F3EFF8' },
+      { char: 'ق', name: 'قاف', fatha: 'قَ', damma: 'قُ', kasra: 'قِ', word: 'قِطَّة', emoji: '🐱', color: '#EBF4FC' },
+      { char: 'ك', name: 'كاف', fatha: 'كَ', damma: 'كُ', kasra: 'كِ', word: 'كُرَة', emoji: '⚽', color: '#EAF8F1' },
+      { char: 'ل', name: 'لام', fatha: 'لَ', damma: 'لُ', kasra: 'لِ', word: 'لَيْمُون', emoji: '🍋', color: '#FEF3E8' },
+      { char: 'م', name: 'ميم', fatha: 'مَ', damma: 'مُ', kasra: 'مِ', word: 'مَوْز', emoji: '🍌', color: '#F3EFF8' },
+      { char: 'ن', name: 'نون', fatha: 'نَ', damma: 'نُ', kasra: 'نِ', word: 'نَحْلَة', emoji: '🐝', color: '#EBF4FC' },
+      { char: 'هـ', name: 'هاء', fatha: 'هَـ', damma: 'هُـ', kasra: 'هِـ', word: 'هِلَال', emoji: '🌙', color: '#EAF8F1' },
+      { char: 'و', name: 'واو', fatha: 'وَ', damma: 'وُ', kasra: 'وِ', word: 'وَرْدَة', emoji: '🌹', color: '#FEF3E8' },
+      { char: 'ي', name: 'ياء', fatha: 'يَ', damma: 'يُ', kasra: 'يِ', word: 'يَد', emoji: '✋', color: '#F3EFF8' }
+    ];
+
+    const NUMBERS_DATA = [
+      { num: 1, ar: '١', name: 'واحد', emoji: '🍎', items: ['🍎'] },
+      { num: 2, ar: '٢', name: 'اثنان', emoji: '🍌', items: ['🍌', '🍌'] },
+      { num: 3, ar: '٣', name: 'ثلاثة', emoji: '🍓', items: ['🍓', '🍓', '🍓'] },
+      { num: 4, ar: '٤', name: 'أربعة', emoji: '🍊', items: ['🍊', '🍊', '🍊', '🍊'] },
+      { num: 5, ar: '٥', name: 'خمسة', emoji: '🌟', items: ['🌟', '🌟', '🌟', '🌟', '🌟'] },
+      { num: 6, ar: '٦', name: 'ستة', emoji: '🎈', items: ['🎈', '🎈', '🎈', '🎈', '🎈', '🎈'] },
+      { num: 7, ar: '٧', name: 'سبعة', emoji: '🦋', items: ['🦋', '🦋', '🦋', '🦋', '🦋', '🦋', '🦋'] },
+      { num: 8, ar: '٨', name: 'ثمانية', emoji: '🐟', items: ['🐟', '🐟', '🐟', '🐟', '🐟', '🐟', '🐟', '🐟'] },
+      { num: 9, ar: '٩', name: 'تسعة', emoji: '🌸', items: ['🌸', '🌸', '🌸', '🌸', '🌸', '🌸', '🌸', '🌸', '🌸'] },
+      { num: 10, ar: '١٠', name: 'عشرة', emoji: '🍬', items: ['🍬', '🍬', '🍬', '🍬', '🍬', '🍬', '🍬', '🍬', '🍬', '🍬'] }
+    ];
+
+    const ANIMALS_DATA = [
+      { id: 'cat', name: 'قطة', soundText: 'مواء لطيف', emoji: '🐱', home: 'البيت', food: 'الحليب والسمك', bg: '#EBF4FC' },
+      { id: 'lion', name: 'أسد', soundText: 'زئير قوي', emoji: '🦁', home: 'الغابة', food: 'اللحوم', bg: '#FEF3E8' },
+      { id: 'bird', name: 'عصفور', soundText: 'تغريد جميل', emoji: '🐦', home: 'العش فوق الشجرة', food: 'الحبوب', bg: '#EAF8F1' },
+      { id: 'cow', name: 'بقرة', soundText: 'خوار دافئ', emoji: '🐮', home: 'المزرعة', food: 'العشب الأخضر', bg: '#F3EFF8' },
+      { id: 'frog', name: 'ضفدع', soundText: 'نقيق مرح', emoji: '🐸', home: 'البحيرة', food: 'الحشرات الصغيرة', bg: '#EAF8F1' },
+      { id: 'bee', name: 'نحلة', soundText: 'طنين نشيط', emoji: '🐝', home: 'الخلية', food: 'رحيق الأزهار', bg: '#FEF3E8' }
+    ];
+
+    const COLORS_DATA = [
+      { id: 'red', name: 'أحمر', hex: '#F26B6B', bg: '#FEE2E2', item: 'تفاحة حمراء', emoji: '🍎' },
+      { id: 'blue', name: 'أزرق', hex: '#5B9BD5', bg: '#DBEAFE', item: 'حوت أزرق', emoji: '🐳' },
+      { id: 'green', name: 'أخضر', hex: '#6BCB9F', bg: '#DCFCE7', item: 'سحلفاة خضراء', emoji: '🐢' },
+      { id: 'yellow', name: 'أصفر', hex: '#F6C453', bg: '#FEF9C3', item: 'موزة صفراء', emoji: '🍌' },
+      { id: 'orange', name: 'برتقالي', hex: '#F4A261', bg: '#FFEDD5', item: 'جزرة برتقالية', emoji: '🥕' },
+      { id: 'purple', name: 'بنفسجي', hex: '#9B89B3', bg: '#F3E8FF', item: 'عنب بنفسجي', emoji: '🍇' }
+    ];
+
+    const SHAPES_DATA = [
+      { id: 'circle', name: 'دائرة', sides: 'مستديرة بلا زوايا', example: 'الشمس والكرة', emoji: '☀️', svg: '<circle cx="50" cy="50" r="38" fill="#F6C453" stroke="#D97706" stroke-width="5"/>' },
+      { id: 'square', name: 'مربع', sides: 'أربعة أضلاع متساوية', example: 'صندوق الهدايا', emoji: '🎁', svg: '<rect x="16" y="16" width="68" height="68" rx="10" fill="#5B9BD5" stroke="#2B6CB0" stroke-width="5"/>' },
+      { id: 'triangle', name: 'مثلث', sides: 'ثلاثة أضلاع', example: 'شجرة الصنوبر', emoji: '🌲', svg: '<polygon points="50,12 88,84 12,84" fill="#6BCB9F" stroke="#2F855A" stroke-width="5" stroke-linejoin="round"/>' },
+      { id: 'star', name: 'نجمة', sides: 'خمسة رؤوس لامعة', example: 'نجمة السماء', emoji: '⭐', svg: '<polygon points="50,10 61,38 91,38 67,56 76,85 50,67 24,85 33,56 9,38 39,38" fill="#F4A261" stroke="#C05621" stroke-width="4" stroke-linejoin="round"/>' }
+    ];
+
+    const TOYS_CATALOG = [
+      { id: 'icecream', name: 'آيس كريم الفواكه', emoji: '🍦' },
+      { id: 'balloon', name: 'البالون الطائر', emoji: '🎈' },
+      { id: 'racecar', name: 'سيارة السباق', emoji: '🏎️' },
+      { id: 'teddy', name: 'الدبدوب اللطيف', emoji: '🧸' },
+      { id: 'train', name: 'القطار الخشبي', emoji: '🚂' },
+      { id: 'cake', name: 'كعكة الفراولة', emoji: '🎂' },
+      { id: 'rocket', name: 'صاروخ الفضاء', emoji: '🚀' },
+      { id: 'crown', name: 'تاج الإبداع', emoji: '👑' },
+      { id: 'rainbow', name: 'قوس الألوان', emoji: '🌈' },
+      { id: 'guitar', name: 'القيثارة الموسيقية', emoji: '🎸' },
+      { id: 'palette', name: 'مرسم الألوان الممتع', emoji: '🎨' },
+      { id: 'trophy', name: 'كأس البطولة', emoji: '🏆' }
+    ];
+
+    // رموز الطلاب: ولد، بنت، وأشكال رمزية مبهجة فقط (بدون أي صور حيوانات إطلاقاً)
+    const STUDENT_AVATARS = ['👦', '👧', '⭐', '🌸', '👑', '☁️', '🎈', '🌈'];
+
+    let sidebarSelectedAvatar = '👦';
+    let homeSelectedAvatar = '👦';
+    let teacherSelectedAvatar = '👦';
+
+    function setSelectedAvatar(avatar, context) {
+      soundEngine.playPop(600);
+      if (context === 'sidebar') {
+        sidebarSelectedAvatar = avatar;
+        document.querySelectorAll('#sidebar-avatar-picker .avatar-opt').forEach(btn => {
+          const isMatch = btn.getAttribute('data-avatar') === avatar;
+          btn.className = isMatch
+            ? 'avatar-opt w-8 h-8 rounded-lg bg-[#EBF4FC] border-2 border-[#5B9BD5] flex items-center justify-center text-lg'
+            : 'avatar-opt w-8 h-8 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-lg';
+        });
+      } else if (context === 'home') {
+        homeSelectedAvatar = avatar;
+        document.querySelectorAll('#home-avatar-picker .avatar-opt').forEach(btn => {
+          const isMatch = btn.getAttribute('data-avatar') === avatar;
+          btn.className = isMatch
+            ? 'avatar-opt w-9 h-9 rounded-xl bg-[#EBF4FC] border-2 border-[#5B9BD5] flex items-center justify-center text-xl'
+            : 'avatar-opt w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-xl';
+        });
+      } else if (context === 'teacher') {
+        teacherSelectedAvatar = avatar;
+        document.querySelectorAll('#teacher-avatar-picker .avatar-opt').forEach(btn => {
+          const isMatch = btn.getAttribute('data-avatar') === avatar;
+          btn.className = isMatch
+            ? 'avatar-opt w-9 h-9 rounded-xl bg-[#EBF4FC] border-2 border-[#5B9BD5] flex items-center justify-center text-xl'
+            : 'avatar-opt w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-xl';
+        });
+      }
+    }
+
+    /*************************************************************************
+     * 3. إدارة الحالة والتخزين المحلي (LocalStorage)
+     *************************************************************************/
+    const STORAGE_KEY = 'bustan_altaalum_state_v3';
+
+    let appState = {
+      students: [], // فارغة عند البدء
+      activeStudentId: 'guest',
+      guestStats: {
+        stars: 0,
+        toys: [],
+        completedGames: 0,
+        lettersLearned: 0,
+        numbersLearned: 0
+      },
+      currentPage: 'home',
+      selectedLetterIdx: 0,
+      quizState: null,
+      groupPlayState: null
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed.students)) {
+            // التأكد من عدم وجود أي رمز حيوان مخزن مسبقاً واستبداله برمز طفل/نجمة
+            appState.students = parsed.students.map((s, idx) => ({
+              ...s,
+              avatar: STUDENT_AVATARS.includes(s.avatar) ? s.avatar : STUDENT_AVATARS[idx % STUDENT_AVATARS.length]
+            }));
+          }
+          if (parsed.guestStats) {
+            appState.guestStats = { ...appState.guestStats, ...parsed.guestStats };
+          }
+          if (parsed.activeStudentId && (parsed.activeStudentId === 'guest' || appState.students.some(s => s.id === parsed.activeStudentId))) {
+            appState.activeStudentId = parsed.activeStudentId;
+          }
+        }
+      } catch (e) {
+        console.warn('تعذر استرجاع البيانات المحفوظة', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          students: appState.students,
+          activeStudentId: appState.activeStudentId,
+          guestStats: appState.guestStats
+        }));
+      } catch (e) {
+        console.warn('تعذر حفظ البيانات', e);
+      }
+    }
+
+    function getActiveProfile() {
+      if (appState.activeStudentId === 'guest') {
+        return {
+          id: 'guest',
+          name: 'زائر البستان',
+          avatar: '🌟',
+          ...appState.guestStats
+        };
+      }
+      const student = appState.students.find(s => s.id === appState.activeStudentId);
+      if (!student) {
+        appState.activeStudentId = 'guest';
+        return getActiveProfile();
+      }
+      return student;
+    }
+
+    function awardStarsAndCheckGift(starsAmount = 1, category = 'general') {
+      const profile = getActiveProfile();
+      const prevStars = profile.stars;
+      profile.stars += starsAmount;
+      profile.completedGames = (profile.completedGames || 0) + 1;
+      if (category === 'letters') profile.lettersLearned = (profile.lettersLearned || 0) + 1;
+      if (category === 'numbers') profile.numbersLearned = (profile.numbersLearned || 0) + 1;
+
+      if (profile.id === 'guest') {
+        appState.guestStats = { ...profile };
+      }
+      saveState();
+      updateHeaderAndSidebar();
+
+      // كل 3 نجوم يفتح صندوق الهدايا والمفاجآت تلقائياً
+      if (Math.floor(profile.stars / 3) > Math.floor(prevStars / 3)) {
+        setTimeout(() => {
+          triggerGiftModal();
+        }, 1200);
+      }
+    }
+
+    /*************************************************************************
+     * 4. نظام التفاعل البصري والحركي والاحتفال بالتصفيق
+     *************************************************************************/
+    let calloutTimeout = null;
+    function showVisualCallout(icon, mainText, subText) {
+      const box = document.getElementById('visual-callout');
+      document.getElementById('callout-icon').textContent = icon;
+      document.getElementById('callout-main').textContent = mainText;
+      document.getElementById('callout-sub').textContent = subText;
+
+      box.classList.remove('hidden');
+      clearTimeout(calloutTimeout);
+      calloutTimeout = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 2600);
+    }
+
+    function triggerApplauseCelebration(title = 'أحسنت يا بطل', subtitle = 'تصفيق حار لإنجازك الرائع') {
+      soundEngine.playSuccessChime();
+      setTimeout(() => soundEngine.playApplause(1.5), 220);
+
+      const overlay = document.getElementById('celebration-overlay');
+      document.getElementById('celebration-title').textContent = title;
+      document.getElementById('celebration-subtitle').textContent = subtitle;
+      const celebrationIcons = ['🌟', '🏆', '🎈', '👑', '🌈'];
+      document.getElementById('celebration-mascot').textContent = celebrationIcons[Math.floor(Math.random() * celebrationIcons.length)];
+
+      overlay.classList.remove('hidden');
+      launchConfetti(28);
+
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+      }, 2100);
+    }
+
+    function launchConfetti(count = 30) {
+      const container = document.getElementById('confetti-container');
+      const colors = ['#5B9BD5', '#6BCB9F', '#F4A261', '#F6C453', '#9B89B3', '#F26B6B'];
+      const shapes = ['⭐', '🌟', '✨', '🎉', '●', '■'];
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+        el.style.position = 'absolute';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.top = '-25px';
+        el.style.fontSize = (14 + Math.random() * 14) + 'px';
+        el.style.color = colors[Math.floor(Math.random() * colors.length)];
+        el.style.animation = `confettiFall ${1.8 + Math.random() * 1.4}s linear forwards`;
+        el.style.animationDelay = (Math.random() * 0.35) + 's';
+        container.appendChild(el);
+        setTimeout(() => el.remove(), 3500);
+      }
+    }
+
+    function toggleSoundEffects() {
+      const isOn = soundEngine.toggle();
+      const btn = document.getElementById('sound-toggle-btn');
+      btn.textContent = isOn ? '🔔' : '🔕';
+      showVisualCallout(isOn ? '🔔' : '🔕', isOn ? 'المؤثرات والتصفيق مفعلة' : 'تم كتم الصوت', isOn ? 'استمتع بأصوات التصفيق والموسيقى' : 'الوضع الصامت نشط');
+    }
+
+    /*************************************************************************
+     * 5. إدارة الطلاب (إضافة، اختيار، حذف، عجلة الاختيار)
+     *************************************************************************/
+    function addStudentName(rawName, chosenAvatar = null) {
+      const name = (rawName || '').trim();
+      if (!name) return false;
+      const avatar = chosenAvatar && STUDENT_AVATARS.includes(chosenAvatar)
+        ? chosenAvatar
+        : STUDENT_AVATARS[appState.students.length % STUDENT_AVATARS.length];
+      const newStudent = {
+        id: 'stu_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        name,
+        avatar,
+        stars: 0,
+        toys: [],
+        completedGames: 0,
+        lettersLearned: 0,
+        numbersLearned: 0
+      };
+      appState.students.push(newStudent);
+      appState.activeStudentId = newStudent.id;
+      saveState();
+      updateHeaderAndSidebar();
+      soundEngine.playSuccessChime();
+      showVisualCallout(avatar, `أهلا بك يا ${name}`, 'تم تسجيلك في بستان التعلم');
+      return true;
+    }
+
+    function addStudentFromInput(inputId, chosenAvatar = null) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      if (addStudentName(input.value, chosenAvatar)) {
+        input.value = '';
+        if (appState.currentPage === 'home' || appState.currentPage === 'teacher') {
+          renderCurrentPage();
+        }
+      }
+    }
+
+    function selectStudent(studentId) {
+      appState.activeStudentId = studentId;
+      saveState();
+      updateHeaderAndSidebar();
+      soundEngine.playPop(600);
+      const profile = getActiveProfile();
+      showVisualCallout(profile.avatar, `مرحبا ${profile.name}`, `لديك ${profile.stars} نجوم رائعة`);
+      if (appState.currentPage === 'home') renderCurrentPage();
+    }
+
+    function selectGuestMode() {
+      appState.activeStudentId = 'guest';
+      saveState();
+      updateHeaderAndSidebar();
+      soundEngine.playPop(540);
+      showVisualCallout('🌟', 'وضع زائر البستان', 'استمتع بجميع الألعاب بحرية');
+      if (appState.currentPage === 'home') renderCurrentPage();
+    }
+
+    function updateHeaderAndSidebar() {
+      const profile = getActiveProfile();
+      document.getElementById('header-student-avatar').textContent = profile.avatar;
+      document.getElementById('header-student-name').textContent = profile.name;
+      document.getElementById('header-stars-count').textContent = profile.stars;
+      document.getElementById('header-toys-count').textContent = (profile.toys || []).length;
+
+      document.getElementById('sidebar-student-total').textContent = appState.students.length;
+
+      // تحديث زر وضع الزائر
+      const guestBtn = document.getElementById('guest-mode-btn');
+      if (appState.activeStudentId === 'guest') {
+        guestBtn.className = 'w-full mb-3 px-3 py-2.5 rounded-xl border-2 border-[#5B9BD5] bg-[#EBF4FC] text-[#2D3748] font-extrabold text-sm flex items-center justify-between transition-all';
+        guestBtn.querySelector('span:last-child').classList.remove('hidden');
+      } else {
+        guestBtn.className = 'w-full mb-3 px-3 py-2.5 rounded-xl border-2 border-slate-200 bg-white hover:bg-slate-50 text-[#64748B] font-extrabold text-sm flex items-center justify-between transition-all';
+        guestBtn.querySelector('span:last-child').classList.add('hidden');
+      }
+
+      // تحديث قائمة الطلاب
+      const listContainer = document.getElementById('students-list-container');
+      if (appState.students.length === 0) {
+        listContainer.innerHTML = `
+          <div class="text-center py-6 px-3 bg-[#FAF8F5] rounded-2xl border-2 border-dashed border-slate-200">
+            <div class="text-3xl mb-1">✏️</div>
+            <p class="text-xs font-bold text-[#64748B]">القائمة فارغة حاليا، أضف أسماء الطلاب للبدء</p>
+          </div>
+        `;
+      } else {
+        listContainer.innerHTML = appState.students.map(stu => {
+          const isActive = stu.id === appState.activeStudentId;
+          return `
+            <button onclick="selectStudent('${stu.id}')"
+              class="w-full px-3 py-2.5 rounded-xl border-2 ${isActive ? 'border-[#6BCB9F] bg-[#EAF8F1]' : 'border-slate-200 bg-white hover:bg-slate-50'} flex items-center justify-between transition-all text-right">
+              <span class="flex items-center gap-2 min-w-0">
+                <span class="text-xl shrink-0">${stu.avatar}</span>
+                <span class="font-extrabold text-sm text-[#2D3748] truncate">${escapeHtml(stu.name)}</span>
+              </span>
+              <span class="flex items-center gap-1 bg-white px-2 py-0.5 rounded-full border border-slate-200 text-xs font-black text-[#D97706] shrink-0">
+                <span>⭐</span>
+                <span>${stu.stars}</span>
+              </span>
+            </button>
+          `;
+        }).join('');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    /*************************************************************************
+     * 6. صندوق الهدايا والمفاجآت وخزانة الجوائز
+     *************************************************************************/
+    function triggerGiftModal() {
+      document.getElementById('gift-closed-view').classList.remove('hidden');
+      document.getElementById('gift-opened-view').classList.add('hidden');
+      document.getElementById('gift-modal').classList.remove('hidden');
+    }
+
+    function openRewardGift() {
+      const profile = getActiveProfile();
+      const ownedIds = profile.toys || [];
+      const available = TOYS_CATALOG.filter(t => !ownedIds.includes(t.id));
+      const pool = available.length > 0 ? available : TOYS_CATALOG;
+      const wonToy = pool[Math.floor(Math.random() * pool.length)];
+
+      if (!ownedIds.includes(wonToy.id)) {
+        profile.toys = [...ownedIds, wonToy.id];
+        if (profile.id === 'guest') appState.guestStats = { ...profile };
+        saveState();
+        updateHeaderAndSidebar();
+      }
+
+      document.getElementById('won-toy-emoji').textContent = wonToy.emoji;
+      document.getElementById('won-toy-name').textContent = wonToy.name;
+      document.getElementById('gift-closed-view').classList.add('hidden');
+      document.getElementById('gift-opened-view').classList.remove('hidden');
+
+      soundEngine.playGiftChime();
+      launchConfetti(40);
+    }
+
+    function closeGiftModal() {
+      document.getElementById('gift-modal').classList.add('hidden');
+    }
+
+    function openToyBox() {
+      soundEngine.playPop(620);
+      const profile = getActiveProfile();
+      const owned = profile.toys || [];
+      document.getElementById('toybox-subtitle').textContent = `حصل ${profile.name} على ${owned.length} من أصل ${TOYS_CATALOG.length} جائزة`;
+
+      const grid = document.getElementById('toybox-grid');
+      grid.innerHTML = TOYS_CATALOG.map(toy => {
+        const isUnlocked = owned.includes(toy.id);
+        return `
+          <div onclick="${isUnlocked ? `soundEngine.playApplause(0.8); showVisualCallout('${toy.emoji}', '${toy.name}', 'جائزة رائعة في خزانتك')` : `soundEngine.playGentleTryAgain(); showVisualCallout('🔒', 'جائزة مغلقة', 'اجمع 3 نجوم لفتح صندوق المفاجآت')`}"
+            class="p-4 rounded-2xl border-2 text-center cursor-pointer transition-all ${isUnlocked ? 'bg-white border-[#6BCB9F] shadow-sm hover:scale-105' : 'bg-slate-100/80 border-slate-200 opacity-65'}">
+            <div class="text-5xl mb-2 ${isUnlocked ? 'animate-float' : 'grayscale'}">${isUnlocked ? toy.emoji : '❓'}</div>
+            <div class="font-extrabold text-sm text-[#2D3748]">${isUnlocked ? toy.name : 'مفاجأة قادمة'}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('toybox-modal').classList.remove('hidden');
+    }
+
+    function closeToyBox() {
+      document.getElementById('toybox-modal').classList.add('hidden');
+    }
+
+    /*************************************************************************
+     * 7. عجلة الاختيار العشوائي للفصل
+     *************************************************************************/
+    let wheelInterval = null;
+    function openWheelModal() {
+      soundEngine.playPop(560);
+      document.getElementById('wheel-emoji').textContent = '🎡';
+      document.getElementById('wheel-name').textContent = appState.students.length > 0 ? 'اضغط ابدأ' : 'أضف طلابا أولا';
+      document.getElementById('wheel-modal').classList.remove('hidden');
+    }
+
+    function closeWheelModal() {
+      clearInterval(wheelInterval);
+      document.getElementById('wheel-modal').classList.add('hidden');
+    }
+
+    function spinStudentWheel() {
+      if (appState.students.length === 0) {
+        soundEngine.playGentleTryAgain();
+        showVisualCallout('✏️', 'القائمة فارغة', 'أضف أسماء الطلاب في القائمة الجانبية أولا');
+        return;
+      }
+      const btn = document.getElementById('spin-wheel-btn');
+      btn.disabled = true;
+      btn.classList.add('opacity-60');
+
+      let ticks = 0;
+      const totalTicks = 22;
+      clearInterval(wheelInterval);
+      wheelInterval = setInterval(() => {
+        const randStu = appState.students[Math.floor(Math.random() * appState.students.length)];
+        document.getElementById('wheel-emoji').textContent = randStu.avatar;
+        document.getElementById('wheel-name').textContent = randStu.name;
+        soundEngine.playWheelTick();
+        ticks++;
+
+        if (ticks >= totalTicks) {
+          clearInterval(wheelInterval);
+          btn.disabled = false;
+          btn.classList.remove('opacity-60');
+          selectStudent(randStu.id);
+          triggerApplauseCelebration(`البطل المختار: ${randStu.name}`, 'تصفيق حار لصديقنا البطل');
+        }
+      }, 95);
+    }
+
+    /*************************************************************************
+     * 8. التنقل بين العوالم التعليمية السبعة والصفحات
+     *************************************************************************/
+    function navigateTo(page) {
+      soundEngine.playPop(540);
+      appState.currentPage = page;
+      renderCurrentPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCurrentPage() {
+      const main = document.getElementById('main-content');
+      switch (appState.currentPage) {
+        case 'home':
+          main.innerHTML = renderHomePage();
+          break;
+        case 'letters':
+          main.innerHTML = renderLettersWorld();
+          break;
+        case 'numbers':
+          main.innerHTML = renderNumbersWorld();
+          break;
+        case 'animals':
+          main.innerHTML = renderAnimalsWorld();
+          break;
+        case 'colors':
+          main.innerHTML = renderColorsWorld();
+          break;
+        case 'shapes':
+          main.innerHTML = renderShapesWorld();
+          break;
+        case 'memory':
+          main.innerHTML = renderMemoryGameWorld();
+          initMemoryGame();
+          break;
+        case 'quiz':
+          main.innerHTML = renderQuizWorld();
+          startNewQuizQuestion();
+          break;
+        case 'group-play':
+          main.innerHTML = renderGroupPlayWorld();
+          break;
+        case 'teacher':
+          main.innerHTML = renderTeacherDashboard();
+          break;
+        default:
+          main.innerHTML = renderHomePage();
+      }
+    }
+
+    /*************************************************************************
+     * 9. الصفحة الرئيسية: بستان التعلم
+     *************************************************************************/
+    function renderHomePage() {
+      const profile = getActiveProfile();
+      const worlds = [
+        { id: 'letters', title: 'عالم الحروف', desc: 'تعلم الحروف بالحركات والصور', icon: '🔤', bg: 'bg-[#EBF4FC]', border: 'border-[#BDD8F1]', badge: '٢٨ حرفا' },
+        { id: 'numbers', title: 'عالم الأرقام', desc: 'العد التفاعلي من ١ إلى ١٠', icon: '🔢', bg: 'bg-[#EAF8F1]', border: 'border-[#B5E6CE]', badge: '١ - ١٠' },
+        { id: 'animals', title: 'حديقة الحيوانات', desc: 'اكتشف الحيوانات وأصواتها اللطيفة', icon: '🦁', bg: 'bg-[#FEF3E8]', border: 'border-[#FAD7B8]', badge: 'أصوات حية' },
+        { id: 'colors', title: 'قوس الألوان', desc: 'تعرف على الألوان المبهجة حولنا', icon: '🎨', bg: 'bg-[#F3EFF8]', border: 'border-[#D5C9E3]', badge: '٦ ألوان' },
+        { id: 'shapes', title: 'الأشكال الهندسية', desc: 'الدائرة والمربع والمثلث والنجمة', icon: '⭐', bg: 'bg-[#EBF4FC]', border: 'border-[#BDD8F1]', badge: '٤ أشكال' },
+        { id: 'memory', title: 'لعبة الذاكرة', desc: 'ابحث عن البطاقات المتشابهة', icon: '🧩', bg: 'bg-[#EAF8F1]', border: 'border-[#B5E6CE]', badge: 'تحدي الذكاء' },
+        { id: 'quiz', title: 'مسابقة النجوم', desc: 'أجب واجمع النجوم وصناديق الهدايا', icon: '🏆', bg: 'bg-[#FEF3E8]', border: 'border-[#FAD7B8]', badge: 'جوائز فورية' }
+      ];
+
+      return `
+        <div class="space-y-6 animate-pop">
+          <!-- بطاقة الترحيب الدافئة -->
+          <div class="pastel-card p-6 sm:p-8 bg-gradient-to-l from-[#EBF4FC] via-white to-[#EAF8F1] relative overflow-hidden">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+              <div class="text-center md:text-right space-y-2 flex-1">
+                <div class="inline-flex items-center gap-2 bg-white/90 border border-slate-200 px-3.5 py-1 rounded-full text-xs font-extrabold text-[#5B9BD5]">
+                  <span>✨</span>
+                  <span>تعلم باللعب والتصفيق والمكافآت</span>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-black text-[#2D3748]">
+                  أهلا بك في بستان التعلم يا <span class="text-[#5B9BD5]">${escapeHtml(profile.name)}</span>
+                </h2>
+                <p class="text-[#64748B] font-bold text-base sm:text-lg max-w-xl">
+                  اختر عالما من العوالم الممتعة، اضغط على البطاقات لتسمع النغمات، واجمع النجوم لتفتح صندوق الهدايا والمفاجآت
+                </p>
+
+                <!-- تسجيل اسم سريع من الرئيسية مع اختيار الرمز -->
+                <div class="pt-2 space-y-2 max-w-md mx-auto md:mx-0">
+                  <div class="flex items-center justify-center md:justify-start gap-2">
+                    <span class="text-xs font-extrabold text-[#64748B]">اختر رمزك:</span>
+                    <div id="home-avatar-picker" class="flex items-center gap-1.5">
+                      ${['👦', '👧', '⭐', '🌸', '👑', '☁️'].map(av => `
+                        <button type="button" onclick="setSelectedAvatar('${av}', 'home')" data-avatar="${av}"
+                          class="avatar-opt w-9 h-9 rounded-xl ${homeSelectedAvatar === av ? 'bg-[#EBF4FC] border-2 border-[#5B9BD5]' : 'bg-white border border-slate-200'} flex items-center justify-center text-xl">
+                          ${av}
+                        </button>
+                      `).join('')}
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
+                    <input type="text" id="home-quick-name" placeholder="أدخل اسمك هنا لتسجيل نجومك..."
+                      class="flex-1 min-w-[200px] px-4 py-2.5 rounded-2xl border-2 border-[#BDD8F1] bg-white focus:border-[#5B9BD5] focus:outline-none font-bold text-sm"
+                      onkeydown="if(event.key==='Enter') addStudentFromInput('home-quick-name', homeSelectedAvatar)" />
+                    <button onclick="addStudentFromInput('home-quick-name', homeSelectedAvatar)"
+                      class="px-5 py-2.5 rounded-2xl bg-[#5B9BD5] hover:bg-[#4A89C2] text-white font-black text-sm btn-bouncy">
+                      ابدأ باسمي
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- وسام التشجيع التفاعلي -->
+              <div class="flex flex-col items-center">
+                <button onclick="soundEngine.playApplause(1.2); triggerApplauseCelebration('مرحبا بك يا صديقي', 'نجمة البستان تصفق لك بحرارة')"
+                  class="w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-white border-4 border-[#6BCB9F] shadow-lg flex flex-col items-center justify-center cursor-pointer hover:scale-105 transition-transform animate-float">
+                  <span class="text-6xl sm:text-7xl">🌟</span>
+                  <span class="text-xs font-black text-[#2F855A] mt-1">اضغط للتصفيق 👏</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- شريط التقدم نحو صندوق الهدايا والمفاجآت القادم -->
+          <div class="pastel-card p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 bg-white">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-[#FEF3E8] border-2 border-[#FAD7B8] flex items-center justify-center text-3xl animate-gift">🎁</div>
+              <div>
+                <h3 class="font-black text-base text-[#2D3748]">صندوق الهدايا والمفاجآت</h3>
+                <p class="text-xs font-bold text-[#64748B]">تبقى لك <span class="text-[#D97706] font-black">${3 - (profile.stars % 3)}</span> نجوم لفتح الصندوق القادم</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              ${[0, 1, 2].map(i => `
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl border-2 ${i < (profile.stars % 3) ? 'bg-[#FEF3E8] border-[#F4A261]' : 'bg-slate-50 border-slate-200 opacity-50'}">
+                  ⭐
+                </div>
+              `).join('')}
+              <button onclick="triggerGiftModal()" class="mr-2 px-4 py-2 rounded-xl bg-[#F4A261] hover:bg-[#E5904D] text-white font-black text-xs btn-bouncy">
+                تجربة الصندوق
+              </button>
+            </div>
+          </div>
+
+          <!-- شبكة العوالم التعليمية السبعة -->
+          <div>
+            <h3 class="text-xl font-black text-[#2D3748] mb-4 flex items-center gap-2">
+              <span>🌈</span>
+              <span>اختر عالم المغامرة</span>
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${worlds.map(w => `
+                <button onclick="navigateTo('${w.id}')"
+                  class="pastel-card p-5 text-right flex flex-col justify-between ${w.bg} border-2 ${w.border} cursor-pointer">
+                  <div class="flex items-start justify-between mb-3">
+                    <div class="w-16 h-16 rounded-2xl bg-white shadow-sm flex items-center justify-center text-4xl">
+                      ${w.icon}
+                    </div>
+                    <span class="bg-white/90 text-[#2D3748] text-xs font-black px-3 py-1 rounded-full border border-slate-200">
+                      ${w.badge}
+                    </span>
+                  </div>
+                  <div>
+                    <h4 class="text-xl font-black text-[#2D3748] mb-1">${w.title}</h4>
+                    <p class="text-sm font-bold text-[#64748B]">${w.desc}</p>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * 10. عالم الحروف العربية (مع الحركات: فتحة، ضمة، كسرة وتفاعل بصري غني)
+     *************************************************************************/
+    function renderLettersWorld() {
+      const current = ARABIC_LETTERS[appState.selectedLetterIdx] || ARABIC_LETTERS[0];
+
+      return `
+        <div class="space-y-5 animate-pop">
+          <!-- شريط العنوان والعودة -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button onclick="navigateTo('home')" class="px-4 py-2 rounded-2xl bg-white border-2 border-slate-200 font-extrabold text-sm text-[#2D3748] btn-bouncy flex items-center gap-2">
+              <span>🏠</span>
+              <span>العودة للبستان</span>
+            </button>
+            <h2 class="text-2xl font-black text-[#2D3748]">عالم الحروف والحركات</h2>
+            <button onclick="awardStarsAndCheckGift(1, 'letters'); triggerApplauseCelebration('أحسنت تعلم الحرف', 'حصلت على نجمة الحروف')"
+              class="px-4 py-2 rounded-2xl bg-[#6BCB9F] hover:bg-[#58B98D] text-white font-black text-sm btn-bouncy flex items-center gap-1.5">
+              <span>⭐</span>
+              <span>أتممت الحرف</span>
+            </button>
+          </div>
+
+          <!-- البطاقة التفاعلية الكبرى للحرف المختار وحركاته -->
+          <div class="pastel-card p-6 bg-white border-2 border-[#BDD8F1]">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              <!-- الحرف الأساسي والكلمة -->
+              <div onclick="interactLetter('${current.char}', 'حرف ${current.name} - ${current.word}', '${current.emoji}', 520)"
+                class="md:col-span-5 rounded-3xl p-6 text-center cursor-pointer transition-transform hover:scale-105 border-2 border-[#BDD8F1]"
+                style="background-color: ${current.color}">
+                <div class="text-8xl font-black text-[#2D3748] leading-none mb-3">${current.char}</div>
+                <div class="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-2xl shadow-sm">
+                  <span class="text-3xl">${current.emoji}</span>
+                  <span class="text-2xl font-black text-[#2D3748]">${current.word}</span>
+                </div>
+                <div class="mt-3 text-xs font-extrabold text-[#5B9BD5]">اضغط على البطاقة للتفاعل</div>
+              </div>
+
+              <!-- بطاقات الحركات الثلاث (فتحة - ضمة - كسرة) -->
+              <div class="md:col-span-7 space-y-3">
+                <h3 class="text-lg font-black text-[#2D3748] mb-2">اضغط على كل حركة لمشاهدتها وسماع نغمتها:</h3>
+                <div class="grid grid-cols-3 gap-3">
+                  <button onclick="interactLetter('${current.fatha}', 'الفتحة تفتح الفم للأعلى', '😮', 620)"
+                    class="p-4 rounded-2xl bg-[#FEF3E8] hover:bg-[#FDE4CC] border-2 border-[#FAD7B8] text-center btn-bouncy cursor-pointer">
+                    <div class="text-5xl sm:text-6xl font-black text-[#C05621] mb-2">${current.fatha}</div>
+                    <div class="text-xs sm:text-sm font-black text-[#2D3748] bg-white/80 py-1 rounded-xl">فتحة</div>
+                  </button>
+
+                  <button onclick="interactLetter('${current.damma}', 'الضمة تضم الشفتين بلطف', '😗', 700)"
+                    class="p-4 rounded-2xl bg-[#EBF4FC] hover:bg-[#D8EAFA] border-2 border-[#BDD8F1] text-center btn-bouncy cursor-pointer">
+                    <div class="text-5xl sm:text-6xl font-black text-[#2B6CB0] mb-2">${current.damma}</div>
+                    <div class="text-xs sm:text-sm font-black text-[#2D3748] bg-white/80 py-1 rounded-xl">ضمة</div>
+                  </button>
+
+                  <button onclick="interactLetter('${current.kasra}', 'الكسرة تبتسم للأسفل', '😊', 560)"
+                    class="p-4 rounded-2xl bg-[#EAF8F1] hover:bg-[#D4F3E3] border-2 border-[#B5E6CE] text-center btn-bouncy cursor-pointer">
+                    <div class="text-5xl sm:text-6xl font-black text-[#2F855A] mb-2">${current.kasra}</div>
+                    <div class="text-xs sm:text-sm font-black text-[#2D3748] bg-white/80 py-1 rounded-xl">كسرة</div>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- لوحة اختيار جميع الحروف الأبجدية -->
+          <div class="pastel-card p-5">
+            <h3 class="text-base font-black text-[#2D3748] mb-3">اختر حرفا من حروف الهجاء:</h3>
+            <div class="grid grid-cols-4 sm:grid-cols-7 gap-2.5">
+              ${ARABIC_LETTERS.map((item, idx) => {
+                const isSelected = idx === appState.selectedLetterIdx;
+                return `
+                  <button onclick="selectLetterCard(${idx})"
+                    class="py-3 px-2 rounded-2xl border-2 text-center transition-all cursor-pointer ${isSelected ? 'bg-[#5B9BD5] border-[#4A89C2] text-white scale-105 shadow-md' : 'bg-[#FAF8F5] border-slate-200 hover:border-[#BDD8F1] text-[#2D3748]'}">
+                    <div class="text-2xl sm:text-3xl font-black">${item.char}</div>
+                    <div class="text-[11px] font-bold opacity-85 mt-0.5">${item.emoji}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function interactLetter(mainText, subText, icon, pitch) {
+      soundEngine.playPop(pitch);
+      showVisualCallout(icon, mainText, subText);
+    }
+
+    function selectLetterCard(idx) {
+      appState.selectedLetterIdx = idx;
+      const item = ARABIC_LETTERS[idx];
+      soundEngine.playPop(500 + (idx % 8) * 35);
+      showVisualCallout(item.emoji, `${item.fatha} - ${item.word}`, `حرف ${item.name}`);
+      renderCurrentPage();
+    }
+
+    /*************************************************************************
+     * 11. عالم الأرقام والعد التفاعلي (١ - ١٠)
+     *************************************************************************/
+    function renderNumbersWorld() {
+      return `
+        <div class="space-y-5 animate-pop">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button onclick="navigateTo('home')" class="px-4 py-2 rounded-2xl bg-white border-2 border-slate-200 font-extrabold text-sm text-[#2D3748] btn-bouncy flex items-center gap-2">
+              <span>🏠</span>
+              <span>العودة للبستان</span>
+            </button>
+            <h2 class="text-2xl font-black text-[#2D3748]">عالم الأرقام والعد الممتع</h2>
+            <button onclick="awardStarsAndCheckGift(1, 'numbers'); triggerApplauseCelebration('رائع في العد', 'حصلت على نجمة الأرقام')"
+              class="px-4 py-2 rounded-2xl bg-[#6BCB9F] hover:bg-[#58B98D] text-white font-black text-sm btn-bouncy flex items-center gap-1.5">
+              <span>⭐</span>
+              <span>مكافأة العد</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${NUMBERS_DATA.map(n => `
+              <button onclick="interactNumber(${n.num}, '${n.ar}', '${n.name}', '${n.emoji}')"
+                class="pastel-card p-5 text-center bg-white hover:bg-[#EAF8F1]/50 cursor-pointer flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="w-14 h-14 rounded-2xl bg-[#EAF8F1] border-2 border-[#B5E6CE] text-[#2F855A] text-3xl font-black flex items-center justify-center">
+                    ${n.ar}
+                  </span>
+                  <span class="text-xl font-black text-[#2D3748]">${n.name}</span>
+                </div>
+                <div class="bg-[#FAF8F5] rounded-2xl p-3 min-h-[76px] flex flex-wrap items-center justify-center gap-1.5 text-2xl">
+                  ${n.items.join(' ')}
+                </div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function interactNumber(num, ar, name, emoji) {
+      soundEngine.playPop(440 + num * 45);
+      showVisualCallout(emoji, `${ar} - ${name}`, `عدد العناصر: ${ar}`);
+    }
+
+    /*************************************************************************
+     * 12. حديقة الحيوانات وأصواتها الطبيعية اللطيفة
+     *************************************************************************/
+    function renderAnimalsWorld() {
+      return `
+        <div class="space-y-5 animate-pop">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button onclick="navigateTo('home')" class="px-4 py-2 rounded-2xl bg-white border-2 border-slate-200 font-extrabold text-sm text-[#2D3748] btn-bouncy flex items-center gap-2">
+              <span>🏠</span>
+              <span>العودة للبستان</span>
+            </button>
+            <h2 class="text-2xl font-black text-[#2D3748]">حديقة الحيوانات اللطيفة</h2>
+            <div class="text-xs font-extrabold bg-[#FEF3E8] text-[#B45309] px-3.5 py-2 rounded-2xl">
+              اضغط على الحيوان لتسمع صوته
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${ANIMALS_DATA.map(animal => `
+              <button onclick="interactAnimal('${animal.id}', '${animal.name}', '${animal.soundText}', '${animal.emoji}', '${animal.home}')"
+                class="pastel-card p-6 text-center cursor-pointer" style="background-color: ${animal.bg}">
+                <div class="w-24 h-24 mx-auto rounded-full bg-white shadow-sm flex items-center justify-center text-6xl mb-3">
+                  ${animal.emoji}
+                </div>
+                <h3 class="text-2xl font-black text-[#2D3748] mb-1">${animal.name}</h3>
+                <div class="inline-flex items-center gap-1.5 bg-white/90 px-3 py-1 rounded-full text-xs font-extrabold text-[#5B9BD5] mb-3">
+                  <span>🔊</span>
+                  <span>${animal.soundText}</span>
+                </div>
+                <div class="text-xs font-bold text-[#64748B] bg-white/70 rounded-xl p-2">
+                  المسكن: ${animal.home} • الغذاء: ${animal.food}
+                </div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function interactAnimal(id, name, soundText, emoji, home) {
+      soundEngine.playAnimalSound(id);
+      showVisualCallout(emoji, `${name} (${soundText})`, `يعيش في ${home}`);
+    }
+
+    /*************************************************************************
+     * 13. عالم الألوان والأشكال الهندسية
+     *************************************************************************/
+    function renderColorsWorld() {
+      return `
+        <div class="space-y-5 animate-pop">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button onclick="navigateTo('home')" class="px-4 py-2 rounded-2xl bg-white border-2 border-slate-200 font-extrabold text-sm text-[#2D3748] btn-bouncy flex items-center gap-2">
+              <span>🏠</span>
+              <span>العودة للبستان</span>
+            </button>
+            <h2 class="text-2xl font-black text-[#2D3748]">قوس الألوان الجميلة</h2>
+            <div></div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${COLORS_DATA.map(c => `
+              <button onclick="soundEngine.playPop(580); showVisualCallout('${c.emoji}', 'اللون ${c.name}', 'مثل: ${c.item}')"
+                class="pastel-card p-6 text-center cursor-pointer" style="background-color: ${c.bg}">
+                <div class="w-20 h-20 mx-auto rounded-full border-4 border-white shadow-md mb-3 flex items-center justify-center text-4xl"
+                  style="background-color: ${c.hex}">
+                  ${c.emoji}
+                </div>
+                <h3 class="text-2xl font-black text-[#2D3748] mb-1">${c.name}</h3>
+                <p class="text-sm font-bold text-[#64748B] bg-white/80 inline-block px-3 py-1 rounded-full">${c.item}</p>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderShapesWorld() {
+      return `
+        <div class="space-y-5 animate-pop">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button onclick="navigateTo('home')" class="px-4 py-2 rounded-2xl bg-white border-2 border-slate-200 font-extrabold text-sm text-[#2D3748] btn-bouncy flex items-center gap-2">
+              <span>🏠</span>
+              <span>العودة للبستان</span>
+            </button>
+            <h2 class="text-2xl font-black text-[#2D3748]">الأشكال الهندسية المرحة</h2>
+            <div></div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${SHAPES_DATA.map(s => `
+              <button onclick="soundEngine.playPop(620); showVisualCallout('${s.emoji}', '${s.name}', '${s.sides} - مثل ${s.example}')"
+                class="pastel-card p-6 flex items-center gap-5 text-right cursor-pointer bg-white">
+                <svg viewBox="0 0 100 100" class="w-24 h-24 shrink-0">${s.svg}</svg>
+                <div>
+                  <h3 class="text-2xl font-black text-[#2D3748] mb-1">${s.name}</h3>
+                  <p class="text-sm font-bold text-[#64748B] mb-2">${s.sides}</p>
+                  <span class="inline-flex items-center gap-1 bg-[#FAF8F5] border border-slate-200 px-3 py-1 rounded-full text-xs font-extrabold text-[#2D3748]">
+                    <span>${s.emoji}</span>
+                    <span>مثل: ${s.example}</span>
+                  </span>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * 14. لعبة الذاكرة والبطاقات المتشابهة
+     *************************************************************************/
+    let memoryCards = [];
+    let flippedIndices = [];
+    let matchedPairs = 0;
+    let lockBoard = false;
+
+    function renderMemoryGameWorld() {
+      return `
+        <div class="space-y-5 animate-pop">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button onclick="navigateTo('home')" class="px-4 py-2 rounded-2xl bg-white border-2 border-slate-200 font-extrabold text-sm text-[#2D3748] btn-bouncy flex items-center gap-2">
+              <span>🏠</span>
+              <span>العودة للبستان</span>
+            </button>
+            <h2 class="text-2xl font-black text-[#2D3748]">لعبة الذاكرة الذكية</h2>
+            <button onclick="initMemoryGame()" class="px-4 py-2 rounded-2xl bg-[#5B9BD5] text-white font-black text-sm btn-bouncy">
+              إعادة اللعب
+            </button>
+          </div>
+
+          <div class="pastel-card p-5 sm:p-6 bg-white">
+            <p class="text-center font-bold text-[#64748B] mb-4">اقلب بطاقتين متشابهتين لتجمع النجوم وتسمع التصفيق</p>
+            <div id="memory-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-3 max-w-xl mx-auto"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function initMemoryGame() {
+      const icons = ['🦁', '🍎', '🚂', '🦋', '🌟', '🍓'];
+      const deck = [...icons, ...icons]
+        .sort(() => Math.random() - 0.5)
+        .map((emoji, idx) => ({ id: idx, emoji, flipped: false, matched: false }));
+      memoryCards = deck;
+      flippedIndices = [];
+      matchedPairs = 0;
+      lockBoard = false;
+      renderMemoryBoard();
+    }
+
+    function renderMemoryBoard() {
+      const grid = document.getElementById('memory-grid');
+      if (!grid) return;
+      grid.innerHTML = memoryCards.map((card, idx) => {
+        const showFront = card.flipped || card.matched;
+        return `
+          <button onclick="flipMemoryCard(${idx})"
+            class="aspect-square rounded-2xl border-2 text-4xl sm:text-5xl flex items-center justify-center font-black transition-all cursor-pointer ${
+              card.matched
+                ? 'bg-[#EAF8F1] border-[#6BCB9F] scale-95'
+                : showFront
+                ? 'bg-white border-[#5B9BD5] shadow-md'
+                : 'bg-gradient-to-br from-[#EBF4FC] to-[#D8EAFA] border-[#BDD8F1] hover:scale-105'
+            }">
+            ${showFront ? card.emoji : '🌱'}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function flipMemoryCard(idx) {
+      if (lockBoard) return;
+      const card = memoryCards[idx];
+      if (!card || card.flipped || card.matched) return;
+
+      soundEngine.playPop(580);
+      card.flipped = true;
+      flippedIndices.push(idx);
+      renderMemoryBoard();
+
+      if (flippedIndices.length === 2) {
+        lockBoard = true;
+        const [firstIdx, secondIdx] = flippedIndices;
+        const firstCard = memoryCards[firstIdx];
+        const secondCard = memoryCards[secondIdx];
+
+        if (firstCard.emoji === secondCard.emoji) {
+          firstCard.matched = true;
+          secondCard.matched = true;
+          matchedPairs++;
+          flippedIndices = [];
+          lockBoard = false;
+          soundEngine.playSuccessChime();
+          renderMemoryBoard();
+
+          if (matchedPairs === 6) {
+            awardStarsAndCheckGift(2, 'general');
+            triggerApplauseCelebration('بطل الذاكرة', 'أنهيت جميع البطاقات بنجاح وتصفيق حار');
+          }
+        } else {
+          setTimeout(() => {
+            firstCard.flipped = false;
+            secondCard.flipped = false;
+            flippedIndices = [];
+            lockBoard = false;
+            soundEngine.playGentleTryAgain();
+            renderMemoryBoard();
+          }, 850);
+        }
+      }
+    }
+
+    /*************************************************************************
+     * 15. مسابقة النجوم التفاعلية (اختيار من متعدد مع تصفيق فوري)
+     *************************************************************************/
+    let currentQuiz = null;
+
+    function renderQuizWorld() {
+      return `
+        <div class="space-y-5 animate-pop">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button onclick="navigateTo('home')" class="px-4 py-2 rounded-2xl bg-white border-2 border-slate-200 font-extrabold text-sm text-[#2D3748] btn-bouncy flex items-center gap-2">
+              <span>🏠</span>
+              <span>العودة للبستان</span>
+            </button>
+            <h2 class="text-2xl font-black text-[#2D3748]">مسابقة النجوم والتصفيق</h2>
+            <button onclick="startNewQuizQuestion()" class="px-4 py-2 rounded-2xl bg-[#F4A261] text-white font-black text-sm btn-bouncy">
+              سؤال جديد
+            </button>
+          </div>
+
+          <div id="quiz-container" class="pastel-card p-6 sm:p-8 bg-white text-center"></div>
+        </div>
+      `;
+    }
+
+    function startNewQuizQuestion() {
+      const types = ['letter', 'number', 'animal'];
+      const chosenType = types[Math.floor(Math.random() * types.length)];
+
+      if (chosenType === 'letter') {
+        const shuffled = [...ARABIC_LETTERS].sort(() => Math.random() - 0.5);
+        const target = shuffled[0];
+        const options = shuffled.slice(0, 3).sort(() => Math.random() - 0.5);
+        currentQuiz = {
+          prompt: `أين الحرف الذي تبدأ به كلمة (${target.word})؟`,
+          hintEmoji: target.emoji,
+          correctId: target.char,
+          options: options.map(o => ({ id: o.char, label: o.fatha, sub: o.name }))
+        };
+      } else if (chosenType === 'number') {
+        const shuffled = [...NUMBERS_DATA].sort(() => Math.random() - 0.5);
+        const target = shuffled[0];
+        const options = shuffled.slice(0, 3).sort(() => Math.random() - 0.5);
+        currentQuiz = {
+          prompt: `كم عدد العناصر الموجودة في الصورة؟`,
+          hintEmoji: target.items.join(' '),
+          correctId: String(target.num),
+          options: options.map(o => ({ id: String(o.num), label: o.ar, sub: o.name }))
+        };
+      } else {
+        const shuffled = [...ANIMALS_DATA].sort(() => Math.random() - 0.5);
+        const target = shuffled[0];
+        const options = shuffled.slice(0, 3).sort(() => Math.random() - 0.5);
+        currentQuiz = {
+          prompt: `من هو الحيوان الذي يصدر (${target.soundText})؟`,
+          hintEmoji: '🔊',
+          correctId: target.id,
+          options: options.map(o => ({ id: o.id, label: o.emoji, sub: o.name }))
+        };
+      }
+
+      renderQuizContent();
+    }
+
+    function renderQuizContent() {
+      const box = document.getElementById('quiz-container');
+      if (!box || !currentQuiz) return;
+
+      box.innerHTML = `
+        <div class="inline-block bg-[#EBF4FC] text-[#5B9BD5] font-extrabold text-xs px-4 py-1.5 rounded-full mb-3">
+          اختر الإجابة الصحيحة لتحصل على نجمة وتصفيق
+        </div>
+        <h3 class="text-2xl sm:text-3xl font-black text-[#2D3748] mb-4">${currentQuiz.prompt}</h3>
+        <div class="bg-[#FAF8F5] border-2 border-slate-200 rounded-3xl py-5 px-4 max-w-md mx-auto mb-6 text-4xl sm:text-5xl">
+          ${currentQuiz.hintEmoji}
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto">
+          ${currentQuiz.options.map(opt => `
+            <button onclick="submitQuizAnswer('${opt.id}')"
+              class="p-5 rounded-3xl bg-[#FAF8F5] hover:bg-[#EAF8F1] border-2 border-slate-200 hover:border-[#6BCB9F] text-center btn-bouncy cursor-pointer">
+              <div class="text-4xl sm:text-5xl font-black text-[#2D3748] mb-2">${opt.label}</div>
+              <div class="text-sm font-extrabold text-[#64748B]">${opt.sub}</div>
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function submitQuizAnswer(selectedId) {
+      if (!currentQuiz) return;
+      if (selectedId === currentQuiz.correctId) {
+        awardStarsAndCheckGift(1, 'general');
+        triggerApplauseCelebration('إجابة صحيحة وممتازة', 'تصفيق حار ونجمة جديدة لك');
+        setTimeout(() => {
+          startNewQuizQuestion();
+        }, 1800);
+      } else {
+        soundEngine.playGentleTryAgain();
+        showVisualCallout('🌟', 'حاول مرة أخرى يا بطل', 'فكر قليلا واختر الإجابة الصحيحة');
+      }
+    }
+
+    /*************************************************************************
+     * 16. وضع تحدي الأصدقاء (اللعب الجماعي التفاعلي في الفصل)
+     *************************************************************************/
+    let teamScores = { A: 0, B: 0 };
+
+    function renderGroupPlayWorld() {
+      return `
+        <div class="space-y-5 animate-pop">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button onclick="navigateTo('home')" class="px-4 py-2 rounded-2xl bg-white border-2 border-slate-200 font-extrabold text-sm text-[#2D3748] btn-bouncy flex items-center gap-2">
+              <span>🏠</span>
+              <span>العودة للبستان</span>
+            </button>
+            <h2 class="text-2xl font-black text-[#2D3748]">تحدي الأصدقاء الجماعي</h2>
+            <button onclick="teamScores={A:0,B:0}; renderCurrentPage()" class="px-4 py-2 rounded-2xl bg-slate-200 text-slate-700 font-black text-sm btn-bouncy">
+              تصفير النقاط
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- فريق النجوم -->
+            <div class="pastel-card p-6 bg-[#EBF4FC] border-2 border-[#BDD8F1] text-center">
+              <div class="text-5xl mb-2">🌟</div>
+              <h3 class="text-2xl font-black text-[#2D3748] mb-1">فريق النجوم</h3>
+              <div class="text-5xl font-black text-[#2B6CB0] my-4">${teamScores.A}</div>
+              <button onclick="addTeamPoint('A')" class="w-full py-3.5 rounded-2xl bg-[#5B9BD5] hover:bg-[#4A89C2] text-white font-black text-lg btn-bouncy">
+                + نقطة وتصفيق للفريق 👏
+              </button>
+            </div>
+
+            <!-- فريق الزهور -->
+            <div class="pastel-card p-6 bg-[#EAF8F1] border-2 border-[#B5E6CE] text-center">
+              <div class="text-5xl mb-2">🌸</div>
+              <h3 class="text-2xl font-black text-[#2D3748] mb-1">فريق الزهور</h3>
+              <div class="text-5xl font-black text-[#2F855A] my-4">${teamScores.B}</div>
+              <button onclick="addTeamPoint('B')" class="w-full py-3.5 rounded-2xl bg-[#6BCB9F] hover:bg-[#58B98D] text-white font-black text-lg btn-bouncy">
+                + نقطة وتصفيق للفريق 👏
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function addTeamPoint(team) {
+      teamScores[team]++;
+      triggerApplauseCelebration(
+        team === 'A' ? 'نقطة لفريق النجوم' : 'نقطة لفريق الزهور',
+        'تصفيق تشجيعي لجميع الأبطال'
+      );
+      renderCurrentPage();
+    }
+
+    /*************************************************************************
+     * 17. لوحة تحكم المعلمة الذكية (PIN: 1234)
+     * - إضافة طلاب بشكل فردي أو جماعي
+     * - متابعة النجوم والجوائز، تصدير CSV، وطباعة التقرير
+     *************************************************************************/
+    function openPinModal() {
+      soundEngine.playPop(540);
+      document.getElementById('teacher-pin-input').value = '';
+      document.getElementById('pin-error-msg').classList.add('hidden');
+      document.getElementById('teacher-pin-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('teacher-pin-input').focus(), 100);
+    }
+
+    function closePinModal() {
+      document.getElementById('teacher-pin-modal').classList.add('hidden');
+    }
+
+    function verifyTeacherPin() {
+      const val = document.getElementById('teacher-pin-input').value.trim();
+      if (val === '1234') {
+        closePinModal();
+        navigateTo('teacher');
+      } else {
+        soundEngine.playGentleTryAgain();
+        document.getElementById('pin-error-msg').classList.remove('hidden');
+      }
+    }
+
+    function renderTeacherDashboard() {
+      return `
+        <div class="space-y-6 animate-pop">
+          <div class="flex flex-wrap items-center justify-between gap-3 no-print">
+            <button onclick="navigateTo('home')" class="px-4 py-2 rounded-2xl bg-white border-2 border-slate-200 font-extrabold text-sm text-[#2D3748] btn-bouncy flex items-center gap-2">
+              <span>🏠</span>
+              <span>العودة للمنصة</span>
+            </button>
+            <h2 class="text-2xl font-black text-[#2D3748]">لوحة تحكم المعلمة وإدارة الفصل</h2>
+            <div class="flex items-center gap-2">
+              <button onclick="exportStudentsCSV()" class="px-3.5 py-2 rounded-xl bg-[#EAF8F1] border border-[#B5E6CE] text-[#2F855A] font-extrabold text-xs btn-bouncy">
+                تصدير ملف CSV
+              </button>
+              <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-[#EBF4FC] border border-[#BDD8F1] text-[#2B6CB0] font-extrabold text-xs btn-bouncy">
+                طباعة التقرير
+              </button>
+            </div>
+          </div>
+
+          <!-- إضافة طلاب (فردي أو قائمة جماعية) -->
+          <div class="pastel-card p-5 sm:p-6 bg-white no-print">
+            <h3 class="text-lg font-black text-[#2D3748] mb-3">إضافة طلاب جدد للفصل</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="text-xs font-extrabold text-[#64748B]">إضافة طالب واحد:</label>
+                  <div id="teacher-avatar-picker" class="flex items-center gap-1">
+                    ${['👦', '👧', '⭐', '🌸', '👑', '☁️'].map(av => `
+                      <button type="button" onclick="setSelectedAvatar('${av}', 'teacher')" data-avatar="${av}"
+                        class="avatar-opt w-7 h-7 rounded-lg ${teacherSelectedAvatar === av ? 'bg-[#EBF4FC] border-2 border-[#5B9BD5]' : 'bg-white border border-slate-200'} flex items-center justify-center text-base">
+                        ${av}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+                <div class="flex gap-2">
+                  <input type="text" id="teacher-single-name" placeholder="اسم الطالب..."
+                    class="flex-1 px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-[#5B9BD5] focus:outline-none font-bold text-sm"
+                    onkeydown="if(event.key==='Enter') addStudentFromInput('teacher-single-name', teacherSelectedAvatar)" />
+                  <button onclick="addStudentFromInput('teacher-single-name', teacherSelectedAvatar)" class="px-4 py-2.5 rounded-xl bg-[#5B9BD5] text-white font-black text-sm btn-bouncy">
+                    إضافة
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-extrabold text-[#64748B] mb-1.5">إضافة مجموعة أسماء (اسم في كل سطر):</label>
+                <div class="flex gap-2">
+                  <textarea id="teacher-bulk-names" rows="2" placeholder="اكتب اسم كل طالب في سطر مستقل..."
+                    class="flex-1 px-3.5 py-2 rounded-xl border-2 border-slate-200 focus:border-[#6BCB9F] focus:outline-none font-bold text-sm"></textarea>
+                  <button onclick="addBulkStudents()" class="px-4 py-2 rounded-xl bg-[#6BCB9F] text-white font-black text-sm btn-bouncy">
+                    إضافة الكل
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- جدول متابعة إنجازات الطلاب -->
+          <div class="pastel-card p-5 sm:p-6 bg-white">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-lg font-black text-[#2D3748]">سجل إنجازات الطلاب (${appState.students.length})</h3>
+              ${appState.students.length > 0 ? `
+                <button onclick="clearAllStudents()" class="text-xs font-extrabold text-rose-500 hover:underline no-print">
+                  مسح جميع الطلاب
+                </button>
+              ` : ''}
+            </div>
+
+            ${appState.students.length === 0 ? `
+              <div class="text-center py-10 bg-[#FAF8F5] rounded-2xl border-2 border-dashed border-slate-200">
+                <div class="text-4xl mb-2">📋</div>
+                <p class="font-bold text-[#64748B]">لا يوجد طلاب مسجلون حاليا، استخدم النموذج أعلاه لإضافة طلابك</p>
+              </div>
+            ` : `
+              <div class="overflow-x-auto">
+                <table class="w-full text-right border-collapse">
+                  <thead>
+                    <tr class="border-b-2 border-slate-200 text-xs font-black text-[#64748B]">
+                      <th class="py-3 px-2">الطالب</th>
+                      <th class="py-3 px-2">النجوم</th>
+                      <th class="py-3 px-2">الجوائز</th>
+                      <th class="py-3 px-2">الأنشطة المكتملة</th>
+                      <th class="py-3 px-2 no-print">إجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 text-sm font-bold">
+                    ${appState.students.map(stu => `
+                      <tr>
+                        <td class="py-3 px-2 flex items-center gap-2">
+                          <span class="text-xl">${stu.avatar}</span>
+                          <span class="font-black text-[#2D3748]">${escapeHtml(stu.name)}</span>
+                        </td>
+                        <td class="py-3 px-2 text-[#D97706] font-black">⭐ ${stu.stars}</td>
+                        <td class="py-3 px-2 text-[#2F855A] font-black">🧸 ${(stu.toys || []).length}</td>
+                        <td class="py-3 px-2">${stu.completedGames || 0}</td>
+                        <td class="py-3 px-2 no-print">
+                          <div class="flex items-center gap-2">
+                            <button onclick="giftStarToStudent('${stu.id}')" class="px-2.5 py-1 rounded-lg bg-[#FEF3E8] text-[#D97706] text-xs font-black hover:bg-[#FDE6D0]">
+                              + نجمة
+                            </button>
+                            <button onclick="removeStudent('${stu.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-black hover:bg-rose-100">
+                              حذف
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function addBulkStudents() {
+      const area = document.getElementById('teacher-bulk-names');
+      if (!area) return;
+      const lines = area.value.split('\n').map(l => l.trim()).filter(Boolean);
+      if (lines.length === 0) return;
+      lines.forEach(name => addStudentName(name));
+      area.value = '';
+      renderCurrentPage();
+    }
+
+    function giftStarToStudent(id) {
+      const stu = appState.students.find(s => s.id === id);
+      if (!stu) return;
+      stu.stars++;
+      saveState();
+      updateHeaderAndSidebar();
+      triggerApplauseCelebration(`نجمة تشجيعية لـ ${stu.name}`, 'تصفيق حار من المعلمة');
+      renderCurrentPage();
+    }
+
+    function removeStudent(id) {
+      appState.students = appState.students.filter(s => s.id !== id);
+      if (appState.activeStudentId === id) {
+        appState.activeStudentId = appState.students[0]?.id || 'guest';
+      }
+      saveState();
+      updateHeaderAndSidebar();
+      renderCurrentPage();
+    }
+
+    function clearAllStudents() {
+      appState.students = [];
+      appState.activeStudentId = 'guest';
+      saveState();
+      updateHeaderAndSidebar();
+      renderCurrentPage();
+    }
+
+    function exportStudentsCSV() {
+      const headers = ['الاسم', 'النجوم', 'الجوائز', 'الأنشطة المكتملة'];
+      const rows = appState.students.map(s => [
+        `"${s.name.replace(/"/g, '""')}"`,
+        s.stars,
+        (s.toys || []).length,
+        s.completedGames || 0
+      ]);
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'تقرير_بستان_التعلم.csv';
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    /*************************************************************************
+     * 18. تهيئة التطبيق عند التحميل
+     *************************************************************************/
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateHeaderAndSidebar();
+      renderCurrentPage();
+    });
+  </script>
+</body>
+</html>
